@@ -5,9 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AURORA Spacelines</title>
 <meta name="claude:search" content="Website of AURORA Spacelines, a fictional European space airline from a school project, in a clean product-page style. Visitors read about three space flights, training, launch day and the AURORA One spaceplane, then book a seat in a short booking form. A separate admin view lists the bookings. Light and dark navy sections with large centred headlines, like a premium tech product page.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/montserrat-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="AURORA Spacelines is a fictional European space airline from a school project. Three flights to space, three days of training, an interactive 3D model of AURORA One and a demo booking.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AURORA Spacelines – Your window to the stars">
+<meta property="og:description" content="Three flights to space, three days of training and a demo booking. A school project for Project Competition 2026.">
+<meta property="og:image" content="https://aurora-spacelines.company/assets/og.png">
+<meta property="og:image:alt" content="AURORA One spaceplane above the curve of the Earth">
+<meta property="og:url" content="https://aurora-spacelines.company/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1E3F">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
+@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(assets/fonts/montserrat-600.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:800;font-display:swap;src:url(assets/fonts/montserrat-800.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/fonts/inter-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(assets/fonts/inter-500.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(assets/fonts/inter-600.woff2) format("woff2")}
 /* VOICE: quiet, confident, few words; the product speaks.
    IDEA: a product launch page, where the spaceplane is the product.
    PICTURE: AURORA One, large, centred on deep navy under a single headline.
@@ -17,8 +33,8 @@
 :root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:56px}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.07;margin:0;text-wrap:balance}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Montserrat,Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.1;margin:0;text-wrap:balance}
 [hidden]{display:none!important}
 .band{padding:clamp(64px,10vw,120px) max(5vw,20px)}
 .wrap{max-width:980px;margin:0 auto}
@@ -40,14 +56,14 @@ h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"He
 .gnav{position:sticky;top:0;z-index:20;background:rgba(11,30,63,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
 .gnav .in{max-width:1000px;margin:0 auto;height:48px;display:flex;align-items:center;gap:28px;padding:0 20px}
 .logo{display:flex;align-items:center;gap:8px;color:#f5f5f7;text-decoration:none;font-weight:600;font-size:15px;margin-right:auto}
-.logo img{width:34px;height:28px;display:block}
+.logo img{width:32px;height:32px;display:block}.logo{font-family:Montserrat,Inter,sans-serif;letter-spacing:.16em}
 .gnav a.l{color:#d6dbe5;text-decoration:none;font-size:13px}.gnav a.l:hover{color:#fff}
 .gnav .pill{min-height:30px;padding:0 14px;font-size:13px}
 @media(max-width:640px){.gnav a.l{display:none}}
 </style>
 <header class="gnav" id="gnav">
   <div class="in">
-    <a class="logo" href="#top"><img src="assets/logo.png" alt="">AURORA</a>
+    <a class="logo" href="#top"><img src="assets/logo-mark.png" alt="" width="32" height="32">AURORA</a>
     <a class="l" href="#flights">Flights</a><a class="l" href="#training">Training</a><a class="l" href="#fleet">AURORA One</a><a class="l" href="#faq">Support</a>
     <a class="pill" href="#book">Book</a>
   </div>
@@ -55,7 +71,7 @@ h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"He
 
 <main id="site">
 <style>
-.hero{padding-top:clamp(56px,8vw,96px);padding-bottom:0;overflow:hidden;background:radial-gradient(ellipse 70% 45% at 50% 100%,rgba(47,111,208,.45),transparent 70%),var(--navy)}
+.hero{padding-top:clamp(56px,8vw,96px);padding-bottom:0;overflow:hidden;background:var(--navy)}
 .hero .eyebrow{font-size:clamp(19px,2vw,22px);font-weight:600;color:#a1aec6;margin:0 0 6px}
 .hero h1{font-size:clamp(44px,8vw,88px)}
 .hero .ctas{display:flex;gap:24px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:28px}
@@ -65,9 +81,9 @@ h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"He
 <section class="band dark hero c" id="top">
   <div class="wrap">
     <p class="eyebrow">AURORA One</p>
-    <h1>Your window to the stars.</h1>
+    <h1>Your window to the stars</h1>
     <p class="sub">Three days of training. Ninety minutes to the edge of space. The whole Earth outside your window.</p>
-    <div class="ctas"><a class="pill" href="#book">Book a seat</a><a class="more" href="#flights">See the flights ›</a></div>
+    <div class="ctas"><a class="pill" href="#book">Book a seat</a><a class="more" href="#flights">See the flights</a></div>
   </div>
   <div class="plane">
     <svg viewBox="0 0 1200 360" role="img" aria-label="The AURORA One spaceplane above the curve of the Earth">
@@ -94,7 +110,7 @@ h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"He
 <style>
 .fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:clamp(40px,6vw,72px)}
 .f{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
-.f .big{font-size:clamp(40px,5vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.f .big{font-family:Montserrat,Inter,sans-serif;font-size:clamp(40px,5vw,56px);font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap}
 .f .unit{color:var(--sub);font-size:15px}
 .f h3{font-size:24px;margin-top:22px}
 .f p{margin:0;color:var(--sub);max-width:30ch}
@@ -105,7 +121,7 @@ h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"He
 </style>
 <section class="band c" id="flights">
   <div class="wrap">
-    <h2 class="h2">Three ways to space.</h2>
+    <h2 class="h2">Three ways to space</h2>
     <p class="sub">Every ticket includes training, your own space suit and full insurance.</p>
     <div class="fl" id="flightList"></div>
     <p class="fine">AURORA Spacelines is a school project. All flights, dates and prices are invented.</p>
@@ -122,12 +138,12 @@ h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"He
 </style>
 <section class="band gray c" id="training">
   <div class="wrap">
-    <h2 class="h2">Ready in three days.</h2>
+    <h2 class="h2">Ready in three days</h2>
     <p class="sub">No astronaut experience needed. If you are 18 or older and pass the medical check, you can fly.</p>
     <div class="days">
-      <div class="day"><div class="n">Day one</div><h3>Medical check and theory.</h3><p>Doctors check your heart and lungs. Pilots walk you through every second of the flight.</p></div>
-      <div class="day"><div class="n">Day two</div><h3>G-force and zero gravity.</h3><p>A centrifuge ride, then a parabolic flight where you practise floating.</p></div>
-      <div class="day"><div class="n">Day three</div><h3>Your suit. Your rehearsal.</h3><p>You get your own STARWALKER suit and fly the whole mission in the simulator.</p></div>
+      <div class="day"><div class="n">Day one</div><h3>Medical check and theory</h3><p>Doctors check your heart and lungs. Pilots walk you through every second of the flight.</p></div>
+      <div class="day"><div class="n">Day two</div><h3>G-force and zero gravity</h3><p>A centrifuge ride, then a parabolic flight where you practise floating.</p></div>
+      <div class="day"><div class="n">Day three</div><h3>Your suit and a full rehearsal</h3><p>You get your own STARWALKER suit and fly the whole mission in the simulator.</p></div>
     </div>
   </div>
 </section>
@@ -144,7 +160,7 @@ h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"He
 </style>
 <section class="band dark c" id="launch">
   <div class="wrap">
-    <h2 class="h2">Ninety minutes. One view.</h2>
+    <h2 class="h2">Launch day, minute by minute</h2>
     <p class="sub">Orbit Hop flight AUR-001, from lift-off to landing.</p>
     <div class="prof">
       <svg viewBox="0 0 520 280" role="img" aria-label="Flight profile: climb to 100 km, five minutes of weightlessness, then return and landing">
@@ -171,9 +187,10 @@ h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"He
 
 <style>
 .specs{margin:48px auto 0;max-width:760px;border-top:1px solid var(--line);text-align:left}
-.v3d{position:relative;margin:48px auto 0;width:100%;max-width:980px;aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:radial-gradient(ellipse 80% 70% at 50% 60%,#1b3a6e,#0B1E3F 70%)}
+.v3d{position:relative;margin:48px auto 0;width:100%;max-width:980px;aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:#0B1E3F}
 .v3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
 .v3d canvas:active{cursor:grabbing}
+.v3dposter{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s}.v3d.ready .v3dposter{opacity:0}
 .v3dmsg{position:absolute;inset:auto 0 50%;margin:0;color:#a1aec6;font-size:15px;pointer-events:none}
 .v3dbar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;color:#a1aec6;font-size:13px}
 .v3dbar button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:980px;min-height:36px;padding:0 14px;font:inherit;font-size:13px;cursor:pointer}
@@ -185,12 +202,13 @@ h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"He
 </style>
 <section class="band c" id="fleet">
   <div class="wrap">
-    <h2 class="h2">AURORA One.</h2>
+    <h2 class="h2">AURORA One</h2>
     <p class="sub">A reusable spaceplane. It takes off from a runway and lands like an aircraft.</p>
     <div class="v3d" id="v3d">
-      <canvas id="v3dc" aria-label="3D model of AURORA One. Drag to turn it." role="img"></canvas>
-      <p class="v3dmsg" id="v3dmsg">Loading the 3D model…</p>
-      <div class="v3dbar"><span>Drag to turn</span><button type="button" id="v3dreset">Reset view</button></div>
+      <img class="v3dposter" id="v3dposter" src="assets/aurora-one-poster.jpg" alt="AURORA One spaceplane" width="1600" height="900">
+      <canvas id="v3dc" tabindex="0" aria-label="3D model of AURORA One. Drag, or use the left and right arrow keys, to turn it." role="img"></canvas>
+      <p class="v3dmsg" id="v3dmsg"></p>
+      <div class="v3dbar"><span>Drag or use the arrow keys to turn</span><button type="button" id="v3dreset">Reset view</button></div>
     </div>
     <dl class="specs">
       <div><dt>Length</dt><dd>32 metres</dd></div>
@@ -209,7 +227,7 @@ h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"He
 .prog{display:flex;gap:6px;margin-bottom:28px}
 .prog i{flex:1;height:4px;border-radius:4px;background:#e5e5ea}.prog i.on{background:var(--blue)}
 .stepname{font-size:13px;color:var(--sub);margin:0 0 6px}
-.q{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 20px}
+.q{font-size:26px;font-weight:600;letter-spacing:-.02em;margin:0 0 20px}
 .q:focus{outline:none}
 .opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:18px 20px;margin-bottom:12px;border-radius:14px;border:1px solid #c7c7cc;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .opt[aria-pressed=true]{border:2px solid var(--blue);padding:17px 19px}
@@ -229,7 +247,7 @@ h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"He
 .total span:first-child{color:var(--sub);font-weight:400}
 .done{text-align:center;padding:12px 0}
 .done .tick{width:64px;height:64px;margin:0 auto 18px;display:block}
-.done .code{font-size:34px;font-weight:700;letter-spacing:.04em;margin:8px 0 18px;font-variant-numeric:tabular-nums}
+.done .code{font-size:34px;font-weight:600;letter-spacing:.04em;margin:8px 0 18px;font-variant-numeric:tabular-nums}
 .rows{text-align:left;border-top:1px solid var(--line);margin-top:8px}
 .rows div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
 .rows dt{color:var(--sub)}.rows dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
@@ -260,13 +278,13 @@ h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"He
 </style>
 <section class="band gray c" id="book">
   <div class="wrap">
-    <h2 class="h2">Book your seat.</h2>
+    <h2 class="h2">Book your seat</h2>
     <p class="sub">Four short steps.</p>
     <div class="sheet">
       <div class="prog" id="prog" aria-hidden="true"></div>
       <div id="stage"></div>
       <div class="actions">
-        <button class="btnback" id="back" type="button">‹ Back</button>
+        <button class="btnback" id="back" type="button">Back</button>
         <span></span>
         <button class="pill" id="next" type="button">Continue</button>
       </div>
@@ -285,7 +303,7 @@ h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"He
 </style>
 <section class="band c" id="faq">
   <div class="wrap">
-    <h2 class="h2">Questions.</h2>
+    <h2 class="h2">Questions</h2>
     <div class="faq">
       <details><summary>Do I need to be an astronaut?</summary><p>No. The three-day training prepares everyone aged 18 or over who passes the medical check.</p></details>
       <details><summary>Is it safe?</summary><p>Every AURORA One has an escape cabin and two pilots, and the spaceplane is inspected after every flight.</p></details>
@@ -325,7 +343,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
     </div>
     <div class="stats" id="astats"></div>
     <div class="tbox"><table><thead><tr><th>Received</th><th>Code</th><th>Name</th><th>E-mail</th><th>Flight</th><th>Launch</th><th class="num">Seats</th><th class="num">Total</th><th></th></tr></thead><tbody id="arows"></tbody></table></div>
-    <p class="amsg"><a class="more" href="#top">‹ Back to the website</a></p>
+    <p class="amsg"><a class="more" href="#top">Back to the website</a></p>
   </div>
 </section>
 
@@ -368,15 +386,15 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
     <h2>What data we collect</h2>
     <p>When you use the booking form, we collect the name and e-mail address you enter, the flight, launch date and number of seats you choose, the booking code and the time of the booking. We do not collect payment details, and we do not ask for any other personal information.</p>
     <h2>Why we use it</h2>
-    <p>We use the data only to record your demonstration booking and, if needed, to reply to you by e-mail. The legal basis is your consent under Article 6(1)(a) of the General Data Protection Regulation (GDPR), which you give by sending the form. You can withdraw your consent at any time.</p>
+    <p>We use the data only to record your demonstration booking and, if needed, to reply to you by e-mail. The legal basis is Article 6(1)(b) of the General Data Protection Regulation (GDPR): we need the data to handle the booking you asked for. You can ask us to delete it at any time.</p>
     <h2>Where it is stored</h2>
-    <p>Bookings are stored in a Google Sheets spreadsheet, and a notification is sent by Gmail. Both are services of Google Ireland Limited. Google may process data outside the European Union under the safeguards described in its own privacy policy. The website itself is hosted on GitHub Pages (GitHub, Inc.), which may log technical data such as your IP address when you visit.</p>
+    <p>Bookings are stored in a Google Sheets spreadsheet, and a notification is sent by Gmail. Both are services of Google Ireland Limited. Google may process data outside the European Union under the safeguards described in its own privacy policy. The website is hosted on Vercel (Vercel Inc.) and its code is kept on GitHub (GitHub, Inc.). Vercel may log technical data such as your IP address when you visit. Google, Vercel and GitHub are based in the United States, and transfers rely on the EU-US Data Privacy Framework and the providers' own safeguards.</p>
     <h2>How long we keep it</h2>
     <p>We keep bookings until the end of the school project and then delete them. You can ask us to delete your booking earlier at any time.</p>
     <h2>Who sees it</h2>
     <p>Only the operator of this website can see the bookings. We do not sell or share your data with anyone else.</p>
     <h2>Your rights</h2>
-    <p>Under the GDPR and Slovak Act No. 18/2018 Coll. on the protection of personal data, you have the right to access your data, to have it corrected or deleted, to restrict or object to its processing, to data portability and to withdraw your consent. Write to hello@aurora-spacelines.company to use these rights. You also have the right to complain to the Office for Personal Data Protection of the Slovak Republic (dataprotection.gov.sk).</p>
+    <p>Under the GDPR and Slovak Act No. 18/2018 Coll. on the protection of personal data, you have the right to access your data, to have it corrected or deleted, to restrict or object to its processing, to data portability and to withdraw your consent. Write to hello@aurora-spacelines.company to use these rights. You also have the right to complain to the Office for Personal Data Protection of the Slovak Republic, Galvaniho 7/B, 821 04 Bratislava (dataprotection.gov.sk).</p>
     <h2>Children</h2>
     <p>The booking form is intended for people aged 16 or over. If you are younger, please ask a parent before you send your details, or use a made-up name.</p>
     <p><a class="more" href="#top">Back to the website</a></p>
@@ -388,7 +406,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
     <h1>Cookies</h1>
     <p class="upd">Last updated 8 December 2026</p>
     <p>This website does not use cookies, tracking or analytics, so there is nothing to accept or decline.</p>
-    <p>The page loads the Inter font from Google Fonts. When it does, your browser connects to Google servers, which can see your IP address. If you prefer not to, your device font is used instead when Google Fonts is blocked.</p>
+    <p>All fonts, images and the 3D model are served from this website itself. The page does not connect to Google Fonts or any other third-party service while you browse.</p>
     <p><a class="more" href="#top">Back to the website</a></p>
   </div>
 </section>
@@ -435,7 +453,7 @@ const sel=()=>FLIGHTS.find(f=>f.id===st.flight);
 const nameOk=()=>st.name.trim().length>=3;
 const emailOk=()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.email.trim());
 
-$('flightList').innerHTML=FLIGHTS.map(f=>`<div class="f"><div class="big">${f.big}</div><div class="unit">${f.unit}</div><h3>${f.name}</h3><p>${f.desc}</p><div class="price">${f.dur}. From ${eur(f.price)}.</div><a class="more" href="#book" data-book="${f.id}">Book ${f.name} ›</a></div>`).join('');
+$('flightList').innerHTML=FLIGHTS.map(f=>`<div class="f"><div class="big">${f.big}</div><div class="unit">${f.unit}</div><h3>${f.name}</h3><p>${f.desc}</p><div class="price">${f.dur}, from ${eur(f.price)}</div><a class="more" href="#book" data-book="${f.id}">Book ${f.name}</a></div>`).join('');
 $('flightList').addEventListener('click',e=>{const a=e.target.closest('[data-book]');if(!a)return;st.flight=a.dataset.book;st.date=null;st.step=2;render('.q');});
 
 function can(){return st.step===1?!!sel():st.step===2?!!st.date:st.step===3?(nameOk()&&emailOk()&&!st.busy):true}
@@ -456,7 +474,7 @@ function render(focus){
     h+=`<p class="q" tabindex="-1" style="margin:0 0 6px">${st.sent===false?'Something went wrong.':'You are going to space.'}</p><p class="note" style="margin:0 0 20px">${msg} Booking code ${esc(st.code)}. Total ${eur(f.price*st.pax)}.</p>
     <div class="bp" role="group" aria-label="Boarding pass">
       <div class="bp-main">
-        <div class="bp-top"><div class="bp-brand"><img src="assets/logo.png" alt=""><div><b>AURORA</b><small>SPACELINES</small></div></div><div class="bp-kind">BOARDING PASS · ${f.name.toUpperCase()}</div></div>
+        <div class="bp-top"><div class="bp-brand"><img src="assets/logo-mark.png" alt=""><div><b>AURORA</b><small>SPACELINES</small></div></div><div class="bp-kind">BOARDING PASS · ${f.name.toUpperCase()}</div></div>
         <div class="bp-route"><div><span>FROM</span><strong>EUR</strong><em>Spaceport Europa</em></div>
           <svg viewBox="0 0 120 30" aria-hidden="true"><path d="M2 26Q60-6 118 26" fill="none" stroke="#2F6FD0" stroke-width="2" stroke-dasharray="4 4"/><circle cx="60" cy="10" r="5" fill="#34C759"/></svg>
           <div><span>TO</span><strong>${f.to}</strong><em>${f.toName}</em></div></div>
@@ -474,7 +492,7 @@ function render(focus){
   $('stage').innerHTML=h;
   if(focus){const el=$('stage').querySelector(focus);if(el)el.focus({preventScroll:true});}
   $('back').hidden=st.step===1||(st.step===4&&st.sent!==false);
-  $('next').textContent=st.busy?'Sending…':st.step===3?'Confirm booking':st.step===4?(st.sent===false?'Try again':'Book another flight'):'Continue';
+  $('next').textContent=st.busy?'Sending…':st.step===3?'Confirm booking':st.step===4?(st.sent===false?'Try again':'Book another flight'):(['','Continue to date and seats','Continue to passenger'][st.step]||'Continue');
   $('next').disabled=!can();
   if(st.step===3){
     const upd=()=>{st.name=$('nm').value;st.email=$('em').value;$('next').disabled=!can();};
@@ -596,7 +614,8 @@ async function start(){
   const look=(e,c,up)=>{const z=norm(sub(e,c)),x=norm(cross(up,z)),y=cross(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1]};
   const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)};
   const mul=(a,b)=>{const o=new Array(16).fill(0);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)o[j*4+i]+=a[k*4+i]*b[j*4+k];return o};
-  gl.enable(gl.DEPTH_TEST);msg.textContent='';
+  gl.enable(gl.DEPTH_TEST);msg.textContent='';box.classList.add('ready');
+  cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){yaw-=.2;auto=false;e.preventDefault()}else if(e.key==='ArrowRight'){yaw+=.2;auto=false;e.preventDefault()}else if(e.key==='ArrowUp'){pitch=Math.min(1.2,pitch+.12);e.preventDefault()}else if(e.key==='ArrowDown'){pitch=Math.max(-1.2,pitch-.12);e.preventDefault()}});
   let last=performance.now();
   function frame(now){
     const dt=Math.min(.05,(now-last)/1000);last=now;
