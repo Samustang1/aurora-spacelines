@@ -459,11 +459,11 @@ $('flightList').addEventListener('click',e=>{const a=e.target.closest('[data-boo
 function can(){return st.step===1?!!sel():st.step===2?!!st.date:st.step===3?(nameOk()&&emailOk()&&!st.busy):true}
 function render(focus){
   $('prog').innerHTML=[1,2,3,4].map(i=>`<i class="${i<=st.step?'on':''}"></i>`).join('');
-  const f=sel(),names=['Flight','Date and seats','Passenger','Confirmation'];let h=`<p class="stepname">Step ${st.step} of 4. ${names[st.step-1]}</p>`;
+  const f=sel(),names=['Flight','Date and seats','Passenger','Confirmation'];let h=`<p class="stepname">Step ${st.step} of 4: ${names[st.step-1]}</p>`;
   if(st.step===1){
     h+=`<p class="q" tabindex="-1">Which flight would you like?</p>`+FLIGHTS.map(x=>`<button class="opt" type="button" data-f="${x.id}" aria-pressed="${st.flight===x.id}"><span><b>${x.name}</b><small>${x.dur}</small></span><span>${eur(x.price)}</span></button>`).join('');
   }else if(st.step===2){
-    h+=`<p class="q" tabindex="-1">Pick a launch date.</p><div class="chips">`+f.dates.map(d=>`<button class="chip" type="button" data-d="${d}" aria-pressed="${st.date===d}">${d}</button>`).join('')+`</div><p class="q" style="font-size:20px;margin:28px 0 4px">Passengers</p><div class="stepper"><button type="button" id="minus" aria-label="Fewer passengers" aria-disabled="${st.pax===1}">−</button><output id="pax" aria-live="polite">${st.pax}</output><button type="button" id="plus" aria-label="More passengers" aria-disabled="${st.pax===6}">+</button></div>`;
+    h+=`<p class="q" tabindex="-1">Pick a launch date</p><div class="chips">`+f.dates.map(d=>`<button class="chip" type="button" data-d="${d}" aria-pressed="${st.date===d}">${d}</button>`).join('')+`</div><p class="q" style="font-size:20px;margin:28px 0 4px">Passengers</p><div class="stepper"><button type="button" id="minus" aria-label="Fewer passengers" aria-disabled="${st.pax===1}">−</button><output id="pax" aria-live="polite">${st.pax}</output><button type="button" id="plus" aria-label="More passengers" aria-disabled="${st.pax===6}">+</button></div>`;
   }else if(st.step===3){
     h+=`<p class="q" tabindex="-1">Who is flying?</p><label class="lab">Full name<input id="nm" required aria-describedby="err" autocomplete="name" value="${esc(st.name)}"></label><label class="lab">E-mail<input id="em" type="email" required aria-describedby="err" autocomplete="email" value="${esc(st.email)}"></label><p class="err" id="err" role="status"></p><p class="note" style="margin:0 0 16px">By confirming, you agree to the <a href="#terms" style="color:inherit">terms of use</a> and the <a href="#privacy" style="color:inherit">privacy policy</a>. This is a demonstration booking: nothing is sold and no payment is taken.</p><div class="total"><span>${f.name}, ${st.date}, ${st.pax} seat${st.pax>1?'s':''}</span><span>${eur(f.price*st.pax)}</span></div>`;
   }else{
@@ -471,7 +471,7 @@ function render(focus){
     const seats=st.pax===1?'3A · Window':'3A–3'+'ABCDEF'[st.pax-1];
     const day=st.date.split(' ').slice(0,2).join(' ').toUpperCase();
     const lab=(k,v,cls='')=>`<div class="bp-f ${cls}"><span>${k}</span><b>${v}</b></div>`;
-    h+=`<p class="q" tabindex="-1" style="margin:0 0 6px">${st.sent===false?'Something went wrong.':'You are going to space.'}</p><p class="note" style="margin:0 0 20px">${msg} Booking code ${esc(st.code)}. Total ${eur(f.price*st.pax)}.</p>
+    h+=`<p class="q" tabindex="-1" style="margin:0 0 6px">${st.sent===false?'Something went wrong.':'You are going to space'}</p><p class="note" style="margin:0 0 20px">${msg} Booking code ${esc(st.code)}. Total ${eur(f.price*st.pax)}.</p>
     <div class="bp" role="group" aria-label="Boarding pass">
       <div class="bp-main">
         <div class="bp-top"><div class="bp-brand"><img src="assets/logo-mark.png" alt=""><div><b>AURORA</b><small>SPACELINES</small></div></div><div class="bp-kind">BOARDING PASS · ${f.name.toUpperCase()}</div></div>
@@ -604,7 +604,7 @@ async function start(){
     return{pos:vbo(p.attributes.POSITION),nor:vbo(p.attributes.NORMAL),uv:p.attributes.TEXCOORD_0!==undefined?vbo(p.attributes.TEXCOORD_0):null,ib,count:a.count,mat:g.materials[p.material]}});
   const root=g.nodes[g.scenes[0].nodes[0]],T=root.translation||[0,0,0];
   // camera
-  let yaw=-.55,pitch=.22,dist=46,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,drag=null,visible=true;
+  let yaw=-.55,pitch=.22,dist=46,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,auto=!RM,drag=null,visible=true,lastIn=0;
   const reset=()=>{yaw=-.55;pitch=.22};document.getElementById('v3dreset').addEventListener('click',reset);
   cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch};cv.setPointerCapture(e.pointerId)});
   cv.addEventListener('pointermove',e=>{if(!drag)return;yaw=drag.yaw+(e.clientX-drag.x)*.008;if(e.pointerType==='mouse')pitch=Math.max(-1.2,Math.min(1.2,drag.pitch+(e.clientY-drag.y)*.006))});
@@ -616,12 +616,14 @@ async function start(){
   const mul=(a,b)=>{const o=new Array(16).fill(0);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)o[j*4+i]+=a[k*4+i]*b[j*4+k];return o};
   gl.enable(gl.DEPTH_TEST);msg.textContent='';box.classList.add('ready');
   cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){yaw-=.2;auto=false;e.preventDefault()}else if(e.key==='ArrowRight'){yaw+=.2;auto=false;e.preventDefault()}else if(e.key==='ArrowUp'){pitch=Math.min(1.2,pitch+.12);e.preventDefault()}else if(e.key==='ArrowDown'){pitch=Math.max(-1.2,pitch-.12);e.preventDefault()}});
+  ['pointerdown','pointerup','keydown'].forEach(t=>cv.addEventListener(t,()=>{lastIn=performance.now()}));
   let last=performance.now();
   function frame(now){
     const dt=Math.min(.05,(now-last)/1000);last=now;
     if(visible){
       const r=window.devicePixelRatio||1,w=Math.round(cv.clientWidth*r),h=Math.round(cv.clientHeight*r);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
-      if(auto&&!drag)yaw+=dt*.25;
+      if(!RM&&!auto&&!drag&&now-lastIn>4000)auto=true;
+      if(auto&&!drag)yaw+=dt*.1;
       const asp=w/h,dd=dist*Math.max(1,1.78/asp),eye=[Math.sin(yaw)*Math.cos(pitch)*dd,Math.sin(pitch)*dd,Math.cos(yaw)*Math.cos(pitch)*dd];
       const VP=mul(persp(.6,asp,1,300),look(eye,[0,0.8,0],[0,1,0]));
       gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
